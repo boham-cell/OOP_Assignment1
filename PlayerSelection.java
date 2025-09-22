@@ -10,7 +10,10 @@ public class PlayerSelection {
         int jerseyNo;
         String category = "";
         boolean eligibility;
+        String playerEligibility;
         String finalStatus;
+        String lineUp;
+        String attackerJersey;
 
 
         Scanner scanner = new Scanner(System.in);
@@ -53,13 +56,15 @@ public class PlayerSelection {
         System.out.println("The player's decremented jersey number is: " + reducedJerseyNo);
 
         //checking player eligibility
-        if (!(age >= 18 && age < 35 || roundedWeight < 90)) {
+        if (age >= 18 && age < 35 || roundedWeight < 90) {
             eligibility = true;
-            System.out.println("Not Eligible");
+            playerEligibility = "Eligible";
+            System.out.println("Eligible");
         } else {
             eligibility = false;
+            playerEligibility = "Not Eligible";
             System.out.println("Player has a problem (either too young or too heavy)");
-            System.out.println("Eligible");
+            System.out.println("Not Eligible");
         }
 
         //categorizing players by age
@@ -76,40 +81,62 @@ public class PlayerSelection {
         System.out.println("Enter a player's jersey number: ");
         
         int playerNumber = scanner.nextInt();
-        
+        String position = "";
         switch (playerNumber) {
             case 1: 
+                attackerJersey = "No";
+                position = "Goalkeeper";
                 System.out.println("Position: Goalkeeper");
                 break;
             case 2:
-            case 5:  
+            case 5: 
+                attackerJersey = "No"; 
+                position = "Defender";
                 System.out.println("Position: Defender");
                 break;
             case 6: 
             case 8:
+                attackerJersey = "No";
+                position = "Midfielder";
                 System.out.println("Position: Midfielder");
                 break;
             case 7: 
             case 11: 
+                attackerJersey = "Yes";
+                position = "Winger";
                 System.out.println("Position: Winger");
                 break;
             case 9: 
+                attackerJersey = "Yes";
+                position = "Striker";
                 System.out.println("Position: Striker");
                 break;
             case 10: 
+                attackerJersey = "Yes";
+                position = "Playmaker";
                 System.out.println("Position: Playmaker");
                 break;
             default: 
+                attackerJersey = "No";
                 System.out.println("Player position not known");
         }
        
         //selecting players for starting lineup
+        boolean lineUpDecision = false;
         if (category.equals("Prime Player")) {
             if (roundedWeight < 80) {
+                lineUpDecision = true;
+                lineUp = "In starting lineup";
                 System.out.println("Player is in starting lineup");
+            } else {
+                lineUpDecision= false;
+                lineUp = "Not in starting lineup";
+                System.out.print("Player is not in starting lineup");
             }
         } else {
-            System.out.print("Player is not in starting lineup");
+            lineUpDecision= false;
+            lineUp = "Not in starting lineup";
+            System.out.println("Player is not in starting lineup");
         }
 
         if (eligibility) {
@@ -117,10 +144,21 @@ public class PlayerSelection {
         } else {
             finalStatus = "Rest";
         }
-        System.out.print("Final Status of player: " + finalStatus);
+        System.out.println("Final Status of player: " + finalStatus);
 
         //printing outputs
-        
+        System.out.println("-----PLAYER REPORT-----");
+        System.out.println("Player: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Height: " + Math.round(playerHeight) + "cm" + " [" + category + "]");
+        System.out.println("Weight: " + roundedWeight + "kg");
+        System.out.println("Jersey: " + jerseyNo);
+        System.out.println("Position: " + position);
+        System.out.println("Attacker jersey: " + attackerJersey);
+        System.out.println("Eligibility: " + playerEligibility);
+        System.out.println("Lineup Decision: " + lineUp);
+        System.out.println("Final Decision: " + finalStatus);
+
         scanner.close();    
     }
 }

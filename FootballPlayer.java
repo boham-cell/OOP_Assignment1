@@ -109,7 +109,7 @@ public class FootballPlayer {
                 System.out.println("Player is in starting lineup");
             }
         } else {
-            System.out.print("Player is not in starting lineup");
+            System.out.println("Player is not in starting lineup");
         }
 
         if (eligibility) {
@@ -117,10 +117,7 @@ public class FootballPlayer {
         } else {
             finalStatus = "Rest";
         }
-        System.out.print("Final Status of player: " + finalStatus);
-
-        //printing outputs
-
+        System.out.println("Final Status of player: " + finalStatus);
 
         scanner.close();
     }
